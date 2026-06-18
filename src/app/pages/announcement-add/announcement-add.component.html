@@ -1,0 +1,7 @@
+<form>
+  <input type="text" [(ngModel)]="postObj.title" name="title" />
+
+  <textarea [(ngModel)]="postObj.body" name="body" ></textarea>
+
+  <button (click)="savePost()">Save</button>
+</form>

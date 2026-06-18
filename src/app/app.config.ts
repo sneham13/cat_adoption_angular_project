@@ -6,5 +6,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { customInterceptor } from './service/custom.interceptor';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideRouter(routes), provideHttpClient(withInterceptors([customInterceptor]))]
+  providers: [
+    provideRouter(routes), 
+    provideHttpClient(withInterceptors([customInterceptor]))]
 };

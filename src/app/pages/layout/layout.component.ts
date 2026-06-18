@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'
 })
@@ -15,6 +15,10 @@ export class LayoutComponent {
   }
 
   logoff() {
+    localStorage.removeItem("angular17token");
     this.router.navigateByUrl('/login');
   }
+
+
+  
 }

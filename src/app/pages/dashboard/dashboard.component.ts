@@ -1,10 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PageHeaderComponent } from '../../components/page-header/page-header.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [],
+  imports: [CommonModule, PageHeaderComponent ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })
@@ -20,12 +22,14 @@ export class DashboardComponent implements OnInit {
   }
 
   getAllusers() {
-    debugger;
-    this.http.get('https://freeapi.gerasim.in/api/User/GetAllUsers').subscribe((res:any) => {
-      this.users = res.data;
-    } , error => {
-      alert("Error From API")
-    })
+    this.http.get<any>('https://dummyjson.com/users').subscribe({
+      next: (res) => {
+        this.users = res.users;
+      },
+      error: () => {
+        alert('Error fetching users');
+      }
+    });
   }
 
 }
