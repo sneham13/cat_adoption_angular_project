@@ -8,7 +8,6 @@
           <tr>
             <th>Applicant Name</th>
             <th>Applicant Email</th>
-            <th>Message</th>
             <th>Status</th>
             <th>Actions</th>
           </tr>
@@ -17,7 +16,6 @@
           <tr *ngFor="let req of requests">
             <td class="fw-semibold">{{ req.applicant_name }}</td>
             <td>{{ req.applicant_email }}</td>
-            <td>{{ req.message }}</td>
             <td>
               <span class="badge" [ngClass]="{
                 'bg-warning': req.message === 'Pending',
