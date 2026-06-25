@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TasksComponent } from './tasks.component';
+import { BreedExplorerComponent } from './breed-explorer.component';
 
-describe('TasksComponent', () => {
-  let component: TasksComponent;
-  let fixture: ComponentFixture<TasksComponent>;
+describe('BreedExplorerComponent', () => {
+  let component: BreedExplorerComponent;
+  let fixture: ComponentFixture<BreedExplorerComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TasksComponent]
+      imports: [BreedExplorerComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(TasksComponent);
+    fixture = TestBed.createComponent(BreedExplorerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

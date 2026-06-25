@@ -1,0 +1,38 @@
+<div class="container-fluid">
+  <app-page-header [title]="'Adoption Requests'"></app-page-header>
+
+  <div class="card">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Applicant Name</th>
+            <th>Applicant Email</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let req of requests">
+            <td class="fw-semibold">{{ req.applicant_name }}</td>
+            <td>{{ req.applicant_email }}</td>
+            <td>{{ req.message }}</td>
+            <td>
+              <span class="badge" [ngClass]="{
+                'bg-warning': req.message === 'Pending',
+                'bg-success': req.message === 'Approved',
+                'bg-danger': req.message === 'Rejected'
+              }">{{ req.message }}</span>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-outline-success me-1" (click)="approveRequest(req.id)" [disabled]="req.message !== 'Pending'">Approve</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="rejectRequest(req.id)" [disabled]="req.message !== 'Pending'">Reject</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

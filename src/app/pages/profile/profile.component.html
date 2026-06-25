@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header">
+          <h4>Profile</h4>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" formControlName="fullName">
+              <span class="text-danger" *ngIf="profileForm.get('fullName')?.invalid && profileForm.get('fullName')?.touched">
+                Name is required
+              </span>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" formControlName="email">
+              <span class="text-danger" *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
+                Valid email is required
+              </span>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="text" class="form-control" formControlName="phone">
+              <span class="text-danger" *ngIf="profileForm.get('phone')?.invalid && profileForm.get('phone')?.touched">
+                Valid 10 digit phone is required
+              </span>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">City</label>
+              <input type="text" class="form-control" formControlName="city">
+              <span class="text-danger" *ngIf="profileForm.get('city')?.invalid && profileForm.get('city')?.touched">
+                City is required
+              </span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Save</button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

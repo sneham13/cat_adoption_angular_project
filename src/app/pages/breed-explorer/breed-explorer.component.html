@@ -1,0 +1,43 @@
+<div class="container-fluid">
+  <app-page-header [title]="'Breed Explorer'"></app-page-header>
+
+  <div class="row mb-4">
+    <div class="col-md-5">
+      <div class="input-group">
+        <span class="input-group-text bg-white border-end-0">🔍</span>
+        <input type="text" class="form-control border-start-0"
+          placeholder="Search by breed or country..." #searchInput
+          (input)="onSearch($any($event.target).value)">
+      </div>
+    </div>
+    <div class="col-md-7 d-flex align-items-center">
+      <span class="text-muted" *ngIf="!loading()">{{ filteredBreeds().length }} breeds found</span>
+    </div>
+  </div>
+
+  <div *ngIf="loading()" class="text-center py-5">
+    <div class="spinner-border" style="color: #6366f1;" role="status"></div>
+    <p class="mt-3 text-muted">Loading breeds...</p>
+  </div>
+
+  <div class="row g-3" *ngIf="!loading()">
+    <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6" *ngFor="let breed of filteredBreeds()">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="fs-2 mb-2">🐱</div>
+          <h6 class="fw-bold mb-1">{{ breed.breed }}</h6>
+          <p class="text-muted mb-2" style="font-size: 0.78rem;">{{ breed.country }}</p>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge" style="background:#ede9fe; color:#6366f1; font-size:0.7rem;">{{ breed.coat }}</span>
+            <span class="badge" style="background:#e0f2fe; color:#0284c7; font-size:0.7rem;">{{ breed.pattern }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading() && filteredBreeds().length === 0" class="text-center py-5">
+    <p class="fs-2">😿</p>
+    <p class="text-muted">No breeds match your search.</p>
+  </div>
+</div>

@@ -1,28 +1,39 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">Login App</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+<nav class="navbar navbar-expand-lg" style="background-color: #ffffff; border-bottom: 1px solid #e2e8f0; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold" href="#" style="color: #6366f1; font-size: 1.2rem;">🐱 Cat Adoption Center</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item" routerLinkActive="active">
-          <a class="nav-link active" aria-current="page" routerLink="/dashboard">Dashboard</a>
+          <a class="nav-link" routerLink="/dashboard" style="color: #64748b;">Dashboard</a>
         </li>
         <li class="nav-item" routerLinkActive="active">
-          <a class="nav-link" routerLink="/tasks">Tasks</a>
+          <a class="nav-link" routerLink="/profile" style="color: #64748b;">Profile</a>
         </li>
-        
         <li class="nav-item" routerLinkActive="active">
-          <a class="nav-link" routerLink="/announcements" >Announcements</a>
+          <a class="nav-link" routerLink="/cats" style="color: #64748b;">Cats</a>
+        </li>
+        <li class="nav-item" routerLinkActive="active">
+          <a class="nav-link" routerLink="/adoption-requests" style="color: #64748b;">Adoptions</a>
+        </li>
+        <li class="nav-item" routerLinkActive="active">
+          <a class="nav-link" routerLink="/breeds" style="color: #64748b;">Breeds</a>
         </li>
       </ul>
-      <form class="d-flex">
-        <button class="btn btn-success" type="button" (click)="logoff()">Log-Off</button>
-      </form>
+
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-sm" (click)="toggleTheme()"
+          style="border: 1px solid #e2e8f0; color: #64748b;">
+          {{ isDark ? '☀️ Light' : '🌙 Dark' }}
+        </button>
+        <button class="btn btn-sm btn-primary" type="button" (click)="logoff()">Log Out</button>
+      </div>
     </div>
   </div>
 </nav>
-<div class="container">
+
+<div class="container-fluid px-4 py-4">
   <router-outlet></router-outlet>
 </div>

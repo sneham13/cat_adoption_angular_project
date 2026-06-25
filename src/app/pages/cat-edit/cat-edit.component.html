@@ -1,0 +1,66 @@
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Edit Cat</h4>
+                </div>
+                <div class="card-body">
+                    <form #catForm="ngForm">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" [(ngModel)]="catObj.name" name="name" required #name="ngModel">
+                            <span class="text-danger" *ngIf="name.invalid && name.touched">
+                                Cat name is required.
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Breed</label>
+                            <input type="text" class="form-control" [(ngModel)]="catObj.breed" name="breed" required #breed="ngModel">
+                            <span class="text-danger" *ngIf="breed.invalid && breed.touched ">
+                                Cat breed is required.
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Age (years)</label>
+                            <input type="number" class="form-control" [(ngModel)]="catObj.age" name="age" required #age="ngModel">
+                         <span class="text-danger" *ngIf="age.invalid && age.touched ">
+                                Cat age is required.
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Color</label>
+                            <input type="text" class="form-control" [(ngModel)]="catObj.color" name="color" required #color="ngModel">
+                        <span class="text-danger" *ngIf="color.invalid && color.touched ">
+                                Cat color is required.
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select" [(ngModel)]="catObj.status" name="status" required>
+                                <option value="Available" selected>Available</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Adopted">Adopted</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Image URL</label>
+                            <input type="text" class="form-control" [(ngModel)]="catObj.image_url" name="image_url"
+                                required>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-secondary w-50" routerLink="/cats">Back</button>
+                            <button type="button" class="btn btn-primary w-50" (click)="updateCat()" [disabled]="catForm.invalid">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

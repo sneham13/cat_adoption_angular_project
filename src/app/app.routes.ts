@@ -13,7 +13,6 @@ export const routes: Routes = [
     path: 'login',
     component: LoginComponent,
   },
-
   {
     path: '',
     component: LayoutComponent,
@@ -24,23 +23,35 @@ export const routes: Routes = [
         canActivate: [authGuard]
       },
       {
-        path: 'announcements/edit/:id',
-        loadComponent: ()=>import('./pages/announcement-edit/announcement-edit.component').then(m=> m.AnnouncementEditComponent) ,
-        canActivate: [authGuard],
-      },
-
-      {
-        path: 'announcements/add',
-        loadComponent: ()=>import('./pages/announcement-add/announcement-add.component').then(m=>m.AnnouncementAddComponent) ,
-        canActivate: [authGuard],
+        path: 'profile',
+        loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent),
+        canActivate: [authGuard]
       },
       {
-        path: 'announcements',
-        loadComponent: ()=>import('./pages/announcements/announcements.component').then(m=>m.AnnouncementsComponent),
-        canActivate: [authGuard],
+        path: 'cats',
+        loadComponent: () => import('./pages/cats/cats.component').then(m => m.CatsComponent),
+        canActivate: [authGuard]
       },
-      { path: 'tasks', loadComponent: ()=>import('./pages/tasks/tasks.component').then(m=>m.TasksComponent),
-    canActivate: [authGuard] },
+      {
+        path: 'cats/add',
+        loadComponent: () => import('./pages/cat-add/cat-add.component').then(m => m.CatAddComponent),
+        canActivate: [authGuard]
+      },
+      {
+        path: 'cats/edit/:id',
+        loadComponent: () => import('./pages/cat-edit/cat-edit.component').then(m => m.CatEditComponent),
+        canActivate: [authGuard]
+      },
+      {
+        path: 'adoption-requests',
+        loadComponent: () => import('./pages/adoption-requests/adoption-requests.component').then(m => m.AdoptionRequestsComponent),
+        canActivate: [authGuard]
+      },
+      {
+        path: 'breeds',
+        loadComponent: () => import('./pages/breed-explorer/breed-explorer.component').then(m => m.BreedExplorerComponent),
+        canActivate: [authGuard]
+      }
     ],
   },
 ];
